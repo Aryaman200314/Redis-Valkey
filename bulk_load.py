@@ -2,16 +2,21 @@ import redis
 import random
 import string
 from tqdm import tqdm
-from redis.cluster import RedisCluster
+from dotenv import load_dotenv
+import os
 
-r = RedisCluster(
-    host="clustercfg.redis-oos.g0v9i8.aps1.cache.amazonaws.com",
-    port=6379,
+# Load environment variables
+load_dotenv()
+REDIS_HOST = os.getenv("REDIS_HOST")
+REDIS_PORT = int(os.getenv("REDIS_PORT"))
+
+# Connect to Redis OSS (Cluster Mode Disabled)
+r = redis.Redis(
+    host=REDIS_HOST,
+    port=REDIS_PORT,
     ssl=True,
-    decode_responses=True,
-    skip_full_coverage_check=True
+    decode_responses=True
 )
-
 
 def random_string(n=50):
     return ''.join(random.choices(string.ascii_letters + string.digits, k=n))

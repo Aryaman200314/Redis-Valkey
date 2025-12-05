@@ -1,11 +1,17 @@
 from redis.cluster import RedisCluster
 import time 
 import random
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
+
+REDIS_HOST=os.getenv("REDIS_HOST")
+REDIS_PORT= int(os.getenv("REDIS_PORT"))
 # Connect cluster-aware with TLS
 r = RedisCluster(
-    host="clustercfg.redis-oos.g0v9i8.aps1.cache.amazonaws.com",
-    port=6379,
+    host=REDIS_HOST,
+    port=REDIS_PORT,
     ssl=True,
     decode_responses=True,
     skip_full_coverage_check=True

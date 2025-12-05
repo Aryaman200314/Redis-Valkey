@@ -1,1 +1,5 @@
 redis
+.env
+*.xlsx
+*.log
+valkey

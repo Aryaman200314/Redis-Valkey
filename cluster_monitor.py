@@ -2,9 +2,13 @@ from redis.cluster import RedisCluster
 import time
 from datetime import datetime
 import openpyxl
+from dotenv import load_dotenv
 import os
+load_dotenv()
 
-EXCEL_FILE = "cluster_health.xlsx"
+REDIS_HOST=os.getenv("REDIS_HOST")
+REDIS_PORT= int(os.getenv("REDIS_PORT"))
+EXCEL_FILE = "cluster_health_continuous.xlsx"
 
 def init_excel():
     
@@ -26,8 +30,8 @@ def write_to_excel(timestamp, status, latency, error_msg):
 
 
 r = RedisCluster(
-    host="clustercfg.redis-oos.g0v9i8.aps1.cache.amazonaws.com",
-    port=6379,
+    host=REDIS_HOST,
+    port=REDIS_PORT,
     ssl=True,
     decode_responses=True,
     skip_full_coverage_check=True
@@ -43,7 +47,7 @@ def check_cluster():
             print("Sending ping...")
             start = time.time()
             pong = r.ping()
-            latency = round((time.time() - start) * 200, 2)
+            latency = round((time.time() - start) * 1000, 2)
 
             timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
